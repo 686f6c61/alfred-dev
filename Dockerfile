@@ -5,7 +5,7 @@ RUN cd site && npm ci
 COPY . .
 RUN cd site && npm run build
 
-FROM nginxinc/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine
 COPY --from=build --chown=101:101 /app/site/dist /usr/share/nginx/html
 COPY --chown=101:101 nginx/default.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
